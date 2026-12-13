@@ -136,19 +136,7 @@ export const Header = ({
             </Avatar>
           )}
 
-          {!hideProjectsButton && (
-            <Button
-              className="inline-flex md:hidden"
-              variant={"default"}
-              size={"sm"}
-              title="Visit my projects page"
-              asChild
-            >
-              <a className="text-xs" href={"/projects"}>
-                Projects
-              </a>
-            </Button>
-          )}
+       
           {showBackToCvButton && (
             <Button
               className="inline-flex md:hidden"
