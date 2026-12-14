@@ -12,10 +12,8 @@ const optimizedAvatarImage = await optimizeImage(avatar, "webp", 512);
 const heroSkills = ["Nuxt", "VueJs", "Next.js", "React", "Astro", "Shopify"];
 ---
 
-<Layout seo={cvPageSEO} jsonLd={cvPageSEO.jsonLd}>
-  <main
-    class="w-full overflow-auto scroll-smooth p-4 md:p-6 lg:p-8 my-4 md:my-6 lg:my-8 h-full"
-  >
+<Layout seo={cvPageSEO} jsonLd={cvPageSEO.jsonLd} hideProjectsButton={true}>
+  <main class="w-full overflow-auto scroll-smooth p-4 md:p-6 lg:p-8 my-4 md:my-6 lg:my-8 h-full">
     <div class="flex flex-col items-center gap-4">
       <img
         src={optimizedAvatarImage.src}
@@ -28,32 +26,26 @@ const heroSkills = ["Nuxt", "VueJs", "Next.js", "React", "Astro", "Shopify"];
         class="bg-primary block aspect-square h-auto w-32 md:w-36 lg:w-42 rounded-full shadow-md shadow-black/70"
       />
       <div class="flex flex-col">
-        <h1
-          class="uppercase text-2xl md:text-3xl lg:text-4xl text-primary text-center mb-1"
-        >
+        <h1 class="uppercase text-2xl md:text-3xl lg:text-4xl text-primary text-center mb-1">
           Luke De Kiewit
         </h1>
-        <h2
-          class="uppercase text-xl md:text-2xl lg:text-3xl opacity-90 mb-6 text-center"
-        >
+        <h2 class="uppercase text-xl md:text-2xl lg:text-3xl opacity-90 mb-6 text-center">
           Frontend Engineer
         </h2>
         <div class="flex items-center justify-evenly flex-wrap gap-2">
-          {
-            heroSkills.map((skill) => {
-              const icon = skillBadgeIconMapper[skill]?.icon;
-              return (
-                icon && (
-                  <SkillBadgeIcon
-                    hex="var(--primary)"
-                    title={icon.title}
-                    path={icon.path}
-                    className="size-5 md:size-6 lg:size-8"
-                  />
-                )
-              );
-            })
-          }
+          {heroSkills.map((skill) => {
+            const icon = skillBadgeIconMapper[skill]?.icon;
+            return (
+              icon && (
+                <SkillBadgeIcon
+                  hex="var(--primary)"
+                  title={icon.title}
+                  path={icon.path}
+                  className="size-5 md:size-6 lg:size-8"
+                />
+              )
+            );
+          })}
         </div>
         <Separator className="my-6 not-dark:bg-foreground" />
         <div class="text-xs max-w-prose text-center">
@@ -62,15 +54,20 @@ const heroSkills = ["Nuxt", "VueJs", "Next.js", "React", "Astro", "Shopify"];
             contact me over
             <a
               href="mailto:luke.dekiewit@yahoo.com"
-              class="underline underline-offset-2 text-primary">email</a
+              class="underline underline-offset-2 text-primary"
             >
+              email
+            </a>
             or
             <a
               href="https://www.linkedin.com/in/lukedekiewit/"
               target="_blank"
               class="underline underline-offset-2 text-primary"
-              rel="noopener noreferrer">LinkedIn</a
-            >.
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            .
           </p>
         </div>
       </div>
