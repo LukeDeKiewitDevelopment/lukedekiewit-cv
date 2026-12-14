@@ -101,21 +101,19 @@ const jsonLdScript = jsonLd ? JSON.stringify(jsonLd, null, 2) : "";
     class="size-full overflow-x-hidden print:overflow-hidden scrollbar-gutter-stable scroll-smooth"
     transition:animate="fade"
   >
-    {
-      !hideNavbar && (
-        <Header
-          lightModeLogo={optimizedLightmodeLogo}
-          darkModeLogo={optimizedDarkmodeLogo}
-          shareLink="https://lukedekiewit.xyz/"
-          pdfDownloadLink="/files/Luke_De_Kiewit_FrontendEngineer_latest.pdf"
-          hideDownloadButton={hideDownloadButton}
-          hidePrintButton={hidePrintButton}
-          hideProjectsButton={hideProjectsButton}
-          showBackToCvButton={showBackToCvButton}
-          client:load
-        />
-      )
-    }
+    {!hideNavbar && (
+      <Header
+        lightModeLogo={optimizedLightmodeLogo}
+        darkModeLogo={optimizedDarkmodeLogo}
+        shareLink="https://lukedekiewit.xyz/"
+        pdfDownloadLink="/files/Luke_De_Kiewit_FrontendEngineer_latest.pdf"
+        hideDownloadButton={hideDownloadButton}
+        hidePrintButton={hidePrintButton}
+        hideProjectsButton={true}
+        showBackToCvButton={showBackToCvButton}
+        client:load
+      />
+    )}
 
     <slot />
     <Footer client:load />
